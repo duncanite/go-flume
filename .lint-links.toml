@@ -1,0 +1,12 @@
+# This repository's own link exclusions, merged with the canonical
+# .limen/lychee.toml by `just do security links` (the exclude lists concatenate).
+# Only what applies to this repository alone belongs here.
+
+exclude = [
+  # fccid.io sits behind Cloudflare, which answers 403 to some Actions runners
+  # and 200 to others, as to a laptop: the lane cannot tell a page refused
+  # from a page gone. The FCC's own record is no substitute, since fcc.gov and
+  # apps.fcc.gov answer 403 to anything that is not a browser. The pages are
+  # up. Only ever a host that refuses robots, never a link that is broken.
+  '^https://fccid\.io/',
+]
