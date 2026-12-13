@@ -125,8 +125,7 @@ exists.
 ## Matter
 
 Flume has no Matter support and no HomeKit support, and no plan for either was found
-([a 2026 review](https://smarthomecompared.com/water-leak-sensors/flume-2-smart-water-monitor),
-[a Matter buying guide](https://microcontrollerslab.com/best-matter-water-flow-sensors-buying-guide/)).
+([a 2026 review](https://smarthomecompared.com/water-leak-sensors/flume-2-smart-water-monitor)).
 
 What Matter has for water, read in the reference implementation,
 [connectedhomeip](https://github.com/project-chip/connectedhomeip), under
