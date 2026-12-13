@@ -136,38 +136,6 @@ type Client struct {
 	held func() *secrets
 }
 
-// Format keeps what a Client holds out of a formatted value, whatever
-// the verb, and whether the Client is held by value or by pointer.
-func (Client) Format(state fmt.State, _ rune) { _, _ = io.WriteString(state, "flume client") }
-
-// secrets is what a Client must not show: the credentials, and the token
-// they bought.
-type secrets struct {
-	credentials Credentials
-
-	mu sync.Mutex
-	// token is the token held, and leave when it is no longer sent: a
-	// minute before its end, or never when its life was not told.
-	token Token
-	leave time.Time
-}
-
-// hold keeps a token.
-func (s *secrets) hold(token Token) {
-	s.token, s.leave = token, time.Time{}
-
-	if !token.Expires.IsZero() {
-		s.leave = token.Expires.Add(-renewAhead)
-	}
-}
-
-// usable is whether the token held may be sent: there is one, and it is
-// not at its end. One whose life was not told is sent until Flume refuses
-// it.
-func (s *secrets) usable() bool {
-	return s.token.Access != "" && (s.leave.IsZero() || time.Now().Before(s.leave))
-}
-
 // New is a client for the account the credentials are for. Nothing is
 // sent until a method is called: the first asks for a token, unless
 // Options gave one, and a call made within a minute of that token's end
@@ -202,6 +170,38 @@ func New(credentials Credentials, opts Options) *Client {
 	}
 
 	return client
+}
+
+// Format keeps what a Client holds out of a formatted value, whatever
+// the verb, and whether the Client is held by value or by pointer.
+func (Client) Format(state fmt.State, _ rune) { _, _ = io.WriteString(state, "flume client") }
+
+// secrets is what a Client must not show: the credentials, and the token
+// they bought.
+type secrets struct {
+	credentials Credentials
+
+	mu sync.Mutex
+	// token is the token held, and leave when it is no longer sent: a
+	// minute before its end, or never when its life was not told.
+	token Token
+	leave time.Time
+}
+
+// hold keeps a token.
+func (s *secrets) hold(token Token) {
+	s.token, s.leave = token, time.Time{}
+
+	if !token.Expires.IsZero() {
+		s.leave = token.Expires.Add(-renewAhead)
+	}
+}
+
+// usable is whether the token held may be sent: there is one, and it is
+// not at its end. One whose life was not told is sent until Flume refuses
+// it.
+func (s *secrets) usable() bool {
+	return s.token.Access != "" && (s.leave.IsZero() || time.Now().Before(s.leave))
 }
 
 // envelope is what every answer is wrapped in.
