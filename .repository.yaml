@@ -1,0 +1,11 @@
+description: "A Go library and command for the Flume 2 water monitor over Flume's cloud API: the account's devices, a sensor's readings, live flow and usage alerts"
+topics:
+  - api-client
+  - cli
+  - flume
+  - go
+  - golang
+  - home-automation
+  - smart-home
+  - water-monitor
+  - water-usage
