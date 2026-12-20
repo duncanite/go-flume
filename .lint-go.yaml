@@ -73,10 +73,11 @@ golangci:
         rules:
           main:
             # What the command is built on: the house application toolkit
-            # for its process and its transport, and the CLI framework.
+            # for its process, xhttp for its transport, and the CLI framework.
             # The library is the standard library alone.
             allow:
               - github.com/mycophonic/primordium
+              - go.farcloser.world/xhttp
               - github.com/alecthomas/kong
       tagliatelle:
         # Every JSON tag in this module is a key of Flume's API, which
