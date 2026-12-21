@@ -34,8 +34,8 @@ go.farcloser.world/filesystem v0.0.0-20261220230953-7265736af836 h1:AE1f0FHAGAOg
 go.farcloser.world/filesystem v0.0.0-20261220230953-7265736af836/go.mod h1:Vp0aB3SmkdVXyOQlYTw4wL7lPsYlUdpjm3peXaYUPD8=
 go.farcloser.world/integrity v0.0.0-20261218052437-77548118c36f h1:0uock3D2DeiA7MjuDyWHPik0cIXs7hdU1SazHG2+pFI=
 go.farcloser.world/integrity v0.0.0-20261218052437-77548118c36f/go.mod h1:D/k8i0mho6Ymdl71B7diLfzHU/bmlbSYlD/h/mlmxd0=
-go.farcloser.world/xhttp v0.0.0-20261220000427-34da558d8f3a h1:ZkVHgoj2FlO2yuMSg1CvN/pa9bVQRw75NA+xOdxSUmU=
-go.farcloser.world/xhttp v0.0.0-20261220000427-34da558d8f3a/go.mod h1:b0IIgQsL8bq0nyHIsTdBggt1Zfie4cf700XwB2/lcDk=
+go.farcloser.world/xhttp v0.0.0-20261221060525-3d2f213b33b1 h1:QczHpdypQU17TRt2B5ObV7A67P1PcgRRu7UD4rp+wZY=
+go.farcloser.world/xhttp v0.0.0-20261221060525-3d2f213b33b1/go.mod h1:b0IIgQsL8bq0nyHIsTdBggt1Zfie4cf700XwB2/lcDk=
 go.farcloser.world/xos v1.0.0-rc.1.0.20261218050319-7dc9f40d7bf6 h1:5E/PO6V44dIBLNAzKO/qmkMmcLF0qlcZc5T8k2j1sNg=
 go.farcloser.world/xos v1.0.0-rc.1.0.20261218050319-7dc9f40d7bf6/go.mod h1:CH9tTFShDzeq7K91bYqsfW48+ntwInBbFcEJuBPWyBI=
 go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
